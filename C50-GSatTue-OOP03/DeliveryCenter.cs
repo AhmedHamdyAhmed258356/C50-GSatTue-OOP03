@@ -5,8 +5,6 @@ namespace C50_GSatTue_OOP03
     {
         private Shipment[] _shipments;
         public string CenterName { get; set; }
-        // Aggregation: the driver is a separate object. The center holds a reference to it,
-        // the driver was created outside the center and can live without it.
         public Driver Driver { get; set; }
         public DeliveryCenter(string centerName)
         {
@@ -67,7 +65,6 @@ namespace C50_GSatTue_OOP03
         {
             for (int i = 0; i < _shipments.Length; i++)
             {
-                // No type checking here: the same call runs a different method per object.
                 if (_shipments[i] != null)
                     _shipments[i].PrintShipment();
             }

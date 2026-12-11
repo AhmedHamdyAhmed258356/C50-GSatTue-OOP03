@@ -1,8 +1,6 @@
 using System;
 namespace C50_GSatTue_OOP03
 {
-    // Sealed class: CompletedShipment cannot be inherited.
-    // Writing "public class LateCompletedShipment : CompletedShipment" is a compile error.
     public sealed class CompletedShipment : Shipment
     {
         private string _completionDate;

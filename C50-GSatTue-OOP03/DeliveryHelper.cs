@@ -1,7 +1,6 @@
 using System;
 namespace C50_GSatTue_OOP03
 {
-    // Static helper class: it is never instantiated, it only holds helper methods.
     public static class DeliveryHelper
     {
         public static void PrintShipmentDetails(Shipment shipment)
@@ -11,7 +10,6 @@ namespace C50_GSatTue_OOP03
                 Console.WriteLine("No shipment to print.");
                 return;
             }
-            // One call, resolved at runtime by the object's real type (dynamic binding).
             shipment.PrintShipment();
             Console.WriteLine($"{ShipmentName(shipment)} Printed Successfully.");
             Console.WriteLine();

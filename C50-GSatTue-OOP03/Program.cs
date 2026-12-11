@@ -30,24 +30,16 @@ namespace C50_GSatTue_OOP03
     {
         static void Main(string[] args)
         {
-            // a. Create a Driver.
             Driver driver = new Driver("D001", "Ahmed Mohamed", "01000000000");
-            // b. Create a DeliveryCenter.
             DeliveryCenter center = new DeliveryCenter("Delivery Center");
-            // c. Assign the Driver to the DeliveryCenter (aggregation: the driver exists on its own).
             center.Driver = driver;
             DeliveryAddress address = new DeliveryAddress("Alexandria", "El Geish Road", 12);
-            // d. Create one StandardShipment.
             StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, address);
-            // e. Create one ExpressShipment.
             ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, 30, address);
-            // f. Create one InternationalShipment.
             InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, "Germany", 100, address);
-            // g. Add all shipments to the DeliveryCenter.
             center.AddShipment(standard);
             center.AddShipment(express);
             center.AddShipment(international);
-            // h. Print all shipments using PrintAllShipments().
             Console.WriteLine(new string('=', 42));
             Console.WriteLine(center.CenterName);
             Console.WriteLine(new string('=', 42));
@@ -57,7 +49,6 @@ namespace C50_GSatTue_OOP03
             Console.WriteLine(new string('-', 42));
             Console.WriteLine();
             center.PrintAllShipments();
-            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment.
             Shipment[] shipments = { standard, express, international };
             Console.WriteLine(new string('=', 42));
             Console.WriteLine("Printing Using DeliveryHelper...");
@@ -67,7 +58,6 @@ namespace C50_GSatTue_OOP03
             {
                 DeliveryHelper.PrintShipmentDetails(shipments[i]);
             }
-            // j. Demonstrate both versions of UpdateWeight().
             Console.WriteLine(new string('=', 42));
             Console.WriteLine("Updating Weight...");
             Console.WriteLine(new string('=', 42));
@@ -78,8 +68,6 @@ namespace C50_GSatTue_OOP03
             standard.UpdateWeight(5, 0.5m);
             Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
             Console.WriteLine();
-            // k. Build a Shipment[] holding mixed types and print all of them in a loop.
-            //    The array type is Shipment, but each element keeps its real type.
             Console.WriteLine(new string('=', 42));
             Console.WriteLine("Printing Using Shipment[]...");
             Console.WriteLine(new string('=', 42));
@@ -89,24 +77,16 @@ namespace C50_GSatTue_OOP03
             {
                 mixed[i].PrintShipment();
             }
-            // l. Demonstrate the sealed class and the sealed method.
             Console.WriteLine(new string('=', 42));
             Console.WriteLine("Sealed Class and Sealed Method...");
             Console.WriteLine(new string('=', 42));
             Console.WriteLine();
-            // Sealed class: CompletedShipment is sealed, so it can be used but not inherited.
-            // The next line would not compile: public class LateShipment : CompletedShipment { }
             CompletedShipment completed = new CompletedShipment("SH004", "Camera", 1, 70, "12 Dec 2026", address);
             completed.PrintShipment();
-            // Sealed method: GenerateCustomsReport() is virtual in InternationalShipment and its
-            // override in PriorityInternationalShipment is sealed, so nothing below it can override
-            // it again. The next line would not compile:
-            // public override string GenerateCustomsReport() { return "..." }
             PriorityInternationalShipment priority = new PriorityInternationalShipment("SH005", "Laptop Parts", 4, 150, "Germany", 120, address);
             Console.WriteLine(international.GenerateCustomsReport());
             Console.WriteLine(priority.GenerateCustomsReport());
             Console.WriteLine();
-            // The inherited features from Assignment 02 still work.
             Console.WriteLine(new string('=', 42));
             Console.WriteLine("Search and Remove (Assignment 02 features)...");
             Console.WriteLine(new string('=', 42));

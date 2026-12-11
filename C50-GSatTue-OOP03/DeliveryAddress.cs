@@ -1,8 +1,6 @@
 using System;
 namespace C50_GSatTue_OOP03
 {
-    // Composition: a Shipment creates and owns its own DeliveryAddress. The address has no
-    // meaning without the shipment, and the shipment keeps it for its whole life.
     public struct DeliveryAddress
     {
         private string _city;

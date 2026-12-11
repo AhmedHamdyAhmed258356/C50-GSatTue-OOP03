@@ -7,8 +7,6 @@ namespace C50_GSatTue_OOP03
         private string _description;
         private decimal _weight;
         private decimal _deliveryFee;
-        // Composition: the shipment creates its own address when it is constructed and
-        // there is no setter, so the address belongs to the shipment and cannot outlive it.
         public DeliveryAddress Destination { get; }
         public string TrackingCode
         {
@@ -41,7 +39,6 @@ namespace C50_GSatTue_OOP03
                     _deliveryFee = value;
             }
         }
-        // Virtual property: each derived class can calculate its own cost.
         public virtual decimal EstimatedCost
         {
             get { return DeliveryFee + (Weight * 5); }
@@ -58,13 +55,11 @@ namespace C50_GSatTue_OOP03
             _deliveryFee = deliveryFee > 0 ? deliveryFee : 50;
             Destination = destination;
         }
-        // Overload 1: updates the shipment weight only.
         public void UpdateWeight(decimal newWeight)
         {
             if (newWeight > 0)
                 Weight = newWeight;
         }
-        // Overload 2: updates the shipment weight after adding the extra packing weight.
         public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
         {
             if (newWeight > 0 && extraPackingWeight >= 0)
@@ -75,7 +70,6 @@ namespace C50_GSatTue_OOP03
             if (newFee > 0)
                 DeliveryFee = newFee;
         }
-        // Virtual method: every derived class overrides it.
         public virtual void PrintShipment()
         {
             Console.WriteLine("Shipment");
@@ -84,7 +78,6 @@ namespace C50_GSatTue_OOP03
             PrintRow("Estimated Cost", EstimatedCost + " EGP");
             PrintFooter();
         }
-        // The rows every shipment prints. Derived classes call this and then add their own rows.
         protected void PrintCommonFields()
         {
             PrintRow("Tracking Code", TrackingCode);
@@ -92,7 +85,6 @@ namespace C50_GSatTue_OOP03
             PrintRow("Weight", Weight + " KG");
             PrintRow("Delivery Fee", DeliveryFee + " EGP");
         }
-        // One shared label width keeps every column lined up in every shipment type.
         protected const int LabelWidth = 21;
         protected void PrintRow(string label, object value)
         {

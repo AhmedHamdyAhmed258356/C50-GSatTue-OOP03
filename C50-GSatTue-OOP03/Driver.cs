@@ -1,8 +1,6 @@
 using System;
 namespace C50_GSatTue_OOP03
 {
-    // Aggregation: a Driver is a separate object that exists on its own.
-    // It can be created before the delivery center and it lives on after the center is gone.
     public class Driver
     {
         private string _driverId;

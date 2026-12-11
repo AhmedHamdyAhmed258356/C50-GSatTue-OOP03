@@ -17,13 +17,11 @@ namespace C50_GSatTue_OOP03
             : this(trackingCode, description, weight, deliveryFee, 0, destination)
         {
         }
-        // Constructor chaining: everything is passed to the base Shipment constructor.
         public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, decimal extraFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
         }
-        // Express cost = Delivery Fee + (Weight x 5) + Extra Fee
         public override decimal EstimatedCost
         {
             get { return DeliveryFee + (Weight * 5) + ExtraFee; }
